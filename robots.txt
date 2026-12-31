@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aylastudio.github.io/weight-hub/sitemap.xml

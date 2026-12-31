@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tool</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/i18n.js"></script>
+  <script src="assets/tools.js"></script>
+  <script src="assets/ads.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" id="backHome"></a>
+    <select id="langSelect" aria-label="Language"></select>
+    <nav class="legal-links">
+      <a id="linkAbout" href="about.html"></a>
+      <a id="linkPrivacy" href="privacy.html"></a>
+      <a id="linkTerms" href="terms.html"></a>
+      <a id="linkDisclaimer" href="disclaimer.html"></a>
+    </nav>
+  </header>
+
+  <div id="ad-header" class="ad-box"></div>
+
+  <main class="container">
+    <p id="discBanner" class="disclaimer-bar"></p>
+    <h1 id="toolTitle"></h1>
+
+    <div class="form-grid">
+      <label><span id="lblWeight"></span><br><input type="number" id="weight" value="70"></label>
+      <label><span id="lblHeight"></span><br><input type="number" id="height" value="170"></label>
+      <label><span id="lblAge"></span><br><input type="number" id="age" value="30"></label>
+      <label><span id="lblSex"></span><br>
+        <select id="sex">
+          <option value="male" id="optMale"></option>
+          <option value="female" id="optFemale"></option>
+        </select>
+      </label>
+      <label><span id="lblActivity"></span><br>
+        <select id="activity">
+          <option value="1.2" id="optActSed"></option>
+          <option value="1.375" id="optActLight" selected></option>
+          <option value="1.55" id="optActMod"></option>
+          <option value="1.725" id="optActActive"></option>
+        </select>
+      </label>
+      <label><span id="lblWaist"></span><br><input type="number" id="waist" value="80"></label>
+      <label><span id="lblHip"></span><br><input type="number" id="hip" value="98"></label>
+      <label><span id="lblTargetWeight"></span><br><input type="number" id="targetWeight" value="65"></label>
+      <label><span id="lblExerciseMin"></span><br><input type="number" id="exerciseMin" value="30"></label>
+      <label><span id="lblMeals"></span><br><input type="number" id="meals" value="4"></label>
+      <label><span id="lblFood"></span><br><select id="foodIdx"></select></label>
+      <label><span id="lblGrams"></span><br><input type="number" id="grams" value="150"></label>
+    </div>
+
+    <button class="primary" id="calcBtn"></button>
+    <div id="resultBox" class="result-box">—</div>
+    <div id="ad-mid" class="ad-box"></div>
+  </main>
+
+  <div id="ad-footer" class="ad-box"></div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const slug = params.get("t") || "bmi";
+    const loc = getActiveLocale();
+    const lbl = window.I18N_LABELS[loc] || window.I18N_LABELS.en;
+    const tool = window.TOOLS_CATALOG.find(t => t.slug === slug) || window.TOOLS_CATALOG[0];
+
+    const sel = document.getElementById("langSelect");
+    window.SUPPORTED_LOCALES.forEach((code) => {
+      const opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = `${window.I18N_LABELS[code].name} (${code})`;
+      if (code === loc) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener("change", () => {
+      localStorage.setItem("hub_lang", sel.value);
+      location.search = `?t=${encodeURIComponent(slug)}&lang=${encodeURIComponent(sel.value)}`;
+    });
+
+    const prefix = loc === "ar" ? "← " : "← ";
+    document.getElementById("backHome").textContent = `${prefix}${lbl.home}`;
+    document.getElementById("backHome").href = `index.html?lang=${encodeURIComponent(loc)}`;
+    document.getElementById("linkAbout").textContent = lbl.about;
+    document.getElementById("linkPrivacy").textContent = lbl.privacy;
+    document.getElementById("linkTerms").textContent = lbl.terms;
+    document.getElementById("linkDisclaimer").textContent = lbl.disclaimer;
+
+    document.getElementById("discBanner").textContent = lbl.disclaimerShort;
+    document.getElementById("calcBtn").textContent = lbl.calculate;
+
+    document.getElementById("lblWeight").textContent = lbl.weight;
+    document.getElementById("lblHeight").textContent = lbl.height;
+    document.getElementById("lblAge").textContent = lbl.age;
+    document.getElementById("lblSex").textContent = lbl.sex;
+    document.getElementById("optMale").textContent = lbl.male;
+    document.getElementById("optFemale").textContent = lbl.female;
+    document.getElementById("lblActivity").textContent = lbl.activity;
+    document.getElementById("optActSed").textContent = lbl.actSed;
+    document.getElementById("optActLight").textContent = lbl.actLight;
+    document.getElementById("optActMod").textContent = lbl.actMod;
+    document.getElementById("optActActive").textContent = lbl.actActive;
+    document.getElementById("lblWaist").textContent = lbl.waist;
+    document.getElementById("lblHip").textContent = lbl.hip;
+    document.getElementById("lblTargetWeight").textContent = lbl.targetWeight;
+    document.getElementById("lblExerciseMin").textContent = lbl.exerciseMin;
+    document.getElementById("lblMeals").textContent = lbl.meals;
+    document.getElementById("lblFood").textContent = lbl.food;
+    document.getElementById("lblGrams").textContent = lbl.grams;
+
+    const title = getToolTitle(tool, loc);
+    document.getElementById("toolTitle").textContent = title;
+    applySeoAndDirection(loc, title, lbl.disclaimerShort);
+
+    const foodSel = document.getElementById("foodIdx");
+    window.FOOD_DB.forEach((f, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = getFoodName(f, loc);
+      foodSel.appendChild(opt);
+    });
+
+    function run() {
+      const inputs = {
+        weight: document.getElementById("weight").value,
+        height: document.getElementById("height").value,
+        age: document.getElementById("age").value,
+        sex: document.getElementById("sex").value,
+        activity: document.getElementById("activity").value,
+        waist: document.getElementById("waist").value,
+        hip: document.getElementById("hip").value,
+        targetWeight: document.getElementById("targetWeight").value,
+        exerciseMin: document.getElementById("exerciseMin").value,
+        meals: document.getElementById("meals").value,
+        foodIdx: document.getElementById("foodIdx").value,
+        grams: document.getElementById("grams").value
+      };
+
+      const resEl = document.getElementById("resultBox");
+      if (slug === "bmi") {
+        resEl.innerHTML = buildBmiAnalysisHtml(+inputs.weight || 70, +inputs.height || 170, loc);
+      } else {
+        resEl.textContent = computeTool(slug, inputs, loc);
+      }
+    }
+
+    document.getElementById("calcBtn").addEventListener("click", run);
+    run();
+  </script>
+</body>
+</html>
