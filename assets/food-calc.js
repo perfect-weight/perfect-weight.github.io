@@ -93,7 +93,7 @@
           <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
             <circle cx="60" cy="60" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="16"/>
           </svg>
-          <span style="opacity:.7;">${esc(tr(lang, "empty"))}</span>
+          <span style="opacity:.85;color:#334155;">${esc(tr(lang, "empty"))}</span>
         </div>
       `;
     }
@@ -180,7 +180,7 @@
           <button id="fc-add" type="button" style="padding:10px 16px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:600;cursor:pointer;">${esc(tr(lang, "add"))}</button>
         </div>
 
-        <div id="fc-preview" style="padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;"></div>
+        <div id="fc-preview" style="padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;color:#0f172a;"></div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
           <div style="padding:14px;border:1px solid #e2e8f0;border-radius:10px;">
@@ -255,7 +255,7 @@
 
     function updateLog() {
       if (!log.length) {
-        elLog.innerHTML = `<li style="opacity:.7;">${esc(tr(lang, "empty"))}</li>`;
+        elLog.innerHTML = `<li style="opacity:.85;color:#334155;">${esc(tr(lang, "empty"))}</li>`;
       } else {
         elLog.innerHTML = log.map((row, i) => `
           <li style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #e2e8f0;border-radius:8px;">
