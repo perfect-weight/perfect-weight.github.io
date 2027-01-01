@@ -1,0 +1,97 @@
+{
+  "count": 64,
+  "categories": {
+    "grains": { "ar": "حبوب ونشويات", "en": "Grains & Starches" },
+    "protein": { "ar": "بروتينات ولحوم", "en": "Proteins & Meats" },
+    "seafood": { "ar": "مأكولات بحرية", "en": "Seafood" },
+    "dairy": { "ar": "ألبان وبيض", "en": "Dairy & Eggs" },
+    "veg": { "ar": "خضروات", "en": "Vegetables" },
+    "fruit": { "ar": "فواكه", "en": "Fruits" },
+    "legumes": { "ar": "بقوليات", "en": "Legumes" },
+    "nuts": { "ar": "مكسرات وبذور", "en": "Nuts & Seeds" },
+    "oils": { "ar": "زيوت ودهون", "en": "Oils & Fats" },
+    "arabic": { "ar": "أطباق عربية وشرقية", "en": "Middle Eastern Dishes" },
+    "meals": { "ar": "وجبات جاهزة وسريعة", "en": "Meals & Fast Food" },
+    "drinks": { "ar": "مشروبات", "en": "Beverages" },
+    "sweets": { "ar": "حلويات ومخبوزات", "en": "Sweets & Bakery" }
+  },
+  "foods": [
+    { "id": "rice_white_cooked", "cat": "grains", "basisG": 100, "kcal": 130, "protein": 2.7, "carbs": 28.2, "fat": 0.3, "names": { "ar": "أرز أبيض مطبوخ", "en": "Cooked White Rice" } },
+    { "id": "rice_brown_cooked", "cat": "grains", "basisG": 100, "kcal": 123, "protein": 2.7, "carbs": 25.6, "fat": 1.0, "names": { "ar": "أرز بني مطبوخ", "en": "Cooked Brown Rice" } },
+    { "id": "rice_basmati_cooked", "cat": "grains", "basisG": 100, "kcal": 121, "protein": 3.5, "carbs": 25.2, "fat": 0.4, "names": { "ar": "أرز بسمتي مطبوخ", "en": "Cooked Basmati Rice" } },
+    { "id": "oats_rolled_dry", "cat": "grains", "basisG": 100, "kcal": 379, "protein": 13.2, "carbs": 67.7, "fat": 6.5, "names": { "ar": "شوفان كامل (جاف)", "en": "Rolled Oats (Dry)" } },
+    { "id": "bread_white", "cat": "grains", "basisG": 100, "kcal": 266, "protein": 9.0, "carbs": 50.6, "fat": 3.3, "names": { "ar": "خبز أبيض", "en": "White Bread" } },
+    { "id": "bread_whole_wheat", "cat": "grains", "basisG": 100, "kcal": 252, "protein": 12.0, "carbs": 43.0, "fat": 3.5, "names": { "ar": "خبز قمح كامل", "en": "Whole Wheat Bread" } },
+    { "id": "bread_pita_white", "cat": "grains", "basisG": 100, "kcal": 275, "protein": 9.1, "carbs": 55.7, "fat": 1.2, "names": { "ar": "خبز عربي / بيتا أبيض", "en": "White Pita Bread" } },
+    { "id": "pasta_cooked", "cat": "grains", "basisG": 100, "kcal": 158, "protein": 5.8, "carbs": 30.9, "fat": 0.9, "names": { "ar": "معكرونة مسلوقة", "en": "Cooked Pasta" } },
+    { "id": "quinoa_cooked", "cat": "grains", "basisG": 100, "kcal": 120, "protein": 4.4, "carbs": 21.3, "fat": 1.9, "names": { "ar": "كينوا مطبوخة", "en": "Cooked Quinoa" } },
+    { "id": "bulgur_cooked", "cat": "grains", "basisG": 100, "kcal": 83, "protein": 3.1, "carbs": 18.6, "fat": 0.2, "names": { "ar": "برغل مطبوخ", "en": "Cooked Bulgur" } },
+    { "id": "potato_boiled", "cat": "grains", "basisG": 100, "kcal": 87, "protein": 1.9, "carbs": 20.1, "fat": 0.1, "names": { "ar": "بطاطس مسلوقة", "en": "Boiled Potato" } },
+    { "id": "sweet_potato_baked", "cat": "grains", "basisG": 100, "kcal": 90, "protein": 2.0, "carbs": 20.7, "fat": 0.1, "names": { "ar": "بطاطا حلوة مشوية", "en": "Baked Sweet Potato" } },
+
+    { "id": "chicken_breast_grilled", "cat": "protein", "basisG": 100, "kcal": 165, "protein": 31.0, "carbs": 0.0, "fat": 3.6, "names": { "ar": "صدور دجاج مشوية", "en": "Grilled Chicken Breast" } },
+    { "id": "chicken_thigh_cooked", "cat": "protein", "basisG": 100, "kcal": 209, "protein": 26.0, "carbs": 0.0, "fat": 10.9, "names": { "ar": "أفخاذ دجاج مطبوخة", "en": "Cooked Chicken Thigh" } },
+    { "id": "turkey_breast_roasted", "cat": "protein", "basisG": 100, "kcal": 135, "protein": 30.0, "carbs": 0.0, "fat": 0.7, "names": { "ar": "صدر حبش / ديك رومي مشوي", "en": "Roasted Turkey Breast" } },
+    { "id": "beef_lean_cooked", "cat": "protein", "basisG": 100, "kcal": 187, "protein": 28.5, "carbs": 0.0, "fat": 7.3, "names": { "ar": "لحم بقري قليل الدهن مطبوخ", "en": "Lean Beef (Cooked)" } },
+    { "id": "beef_steak_grilled", "cat": "protein", "basisG": 100, "kcal": 271, "protein": 25.0, "carbs": 0.0, "fat": 18.0, "names": { "ar": "ستيك لحم بقري مشوي", "en": "Grilled Beef Steak" } },
+    { "id": "lamb_cooked", "cat": "protein", "basisG": 100, "kcal": 294, "protein": 25.0, "carbs": 0.0, "fat": 21.0, "names": { "ar": "لحم ضأن مطبوخ", "en": "Cooked Lamb" } },
+
+    { "id": "salmon_cooked", "cat": "seafood", "basisG": 100, "kcal": 208, "protein": 20.4, "carbs": 0.0, "fat": 13.4, "names": { "ar": "سلمون مطبوخ", "en": "Cooked Salmon" } },
+    { "id": "tuna_water_drained", "cat": "seafood", "basisG": 100, "kcal": 116, "protein": 25.5, "carbs": 0.0, "fat": 0.8, "names": { "ar": "تونة بالماء مصفاة", "en": "Canned Tuna in Water" } },
+    { "id": "shrimp_cooked", "cat": "seafood", "basisG": 100, "kcal": 99, "protein": 24.0, "carbs": 0.2, "fat": 0.3, "names": { "ar": "روبيان / جمبري مسلوق", "en": "Cooked Shrimp" } },
+    { "id": "cod_cooked", "cat": "seafood", "basisG": 100, "kcal": 105, "protein": 22.8, "carbs": 0.0, "fat": 0.9, "names": { "ar": "سمك قد مطبوخ", "en": "Cooked Cod" } },
+
+    { "id": "egg_whole_boiled", "cat": "dairy", "basisG": 100, "kcal": 155, "protein": 12.6, "carbs": 1.1, "fat": 10.6, "names": { "ar": "بيض كامل مسلوق", "en": "Boiled Whole Egg" } },
+    { "id": "egg_white_cooked", "cat": "dairy", "basisG": 100, "kcal": 52, "protein": 10.9, "carbs": 0.7, "fat": 0.2, "names": { "ar": "بياض بيض مطبوخ", "en": "Cooked Egg White" } },
+    { "id": "milk_whole", "cat": "dairy", "basisG": 100, "kcal": 61, "protein": 3.2, "carbs": 4.8, "fat": 3.3, "names": { "ar": "حليب كامل الدسم", "en": "Whole Milk" } },
+    { "id": "milk_skim", "cat": "dairy", "basisG": 100, "kcal": 34, "protein": 3.4, "carbs": 5.0, "fat": 0.1, "names": { "ar": "حليب خالي الدسم", "en": "Skim Milk" } },
+    { "id": "greek_yogurt_plain", "cat": "dairy", "basisG": 100, "kcal": 59, "protein": 10.3, "carbs": 3.6, "fat": 0.4, "names": { "ar": "زبادي يوناني سادة", "en": "Plain Greek Yogurt" } },
+    { "id": "cheddar_cheese", "cat": "dairy", "basisG": 100, "kcal": 403, "protein": 24.9, "carbs": 1.3, "fat": 33.1, "names": { "ar": "جبن شيدر", "en": "Cheddar Cheese" } },
+    { "id": "feta_cheese", "cat": "dairy", "basisG": 100, "kcal": 264, "protein": 14.2, "carbs": 4.1, "fat": 21.3, "names": { "ar": "جبن فيتا", "en": "Feta Cheese" } },
+    { "id": "cottage_cheese", "cat": "dairy", "basisG": 100, "kcal": 98, "protein": 11.1, "carbs": 3.4, "fat": 4.3, "names": { "ar": "جبن قريش", "en": "Cottage Cheese" } },
+    { "id": "labneh", "cat": "dairy", "basisG": 100, "kcal": 154, "protein": 6.0, "carbs": 4.0, "fat": 12.5, "names": { "ar": "لبنة", "en": "Labneh" } },
+
+    { "id": "broccoli_raw", "cat": "veg", "basisG": 100, "kcal": 34, "protein": 2.8, "carbs": 6.6, "fat": 0.4, "names": { "ar": "بروكلي طازج", "en": "Raw Broccoli" } },
+    { "id": "spinach_raw", "cat": "veg", "basisG": 100, "kcal": 23, "protein": 2.9, "carbs": 3.6, "fat": 0.4, "names": { "ar": "سبانخ طازجة", "en": "Raw Spinach" } },
+    { "id": "tomato_raw", "cat": "veg", "basisG": 100, "kcal": 18, "protein": 0.9, "carbs": 3.9, "fat": 0.2, "names": { "ar": "طماطم طازجة", "en": "Raw Tomato" } },
+    { "id": "cucumber_raw", "cat": "veg", "basisG": 100, "kcal": 15, "protein": 0.7, "carbs": 3.6, "fat": 0.1, "names": { "ar": "خيار طازج", "en": "Raw Cucumber" } },
+    { "id": "carrot_raw", "cat": "veg", "basisG": 100, "kcal": 41, "protein": 0.9, "carbs": 9.6, "fat": 0.2, "names": { "ar": "جزر طازج", "en": "Raw Carrot" } },
+    { "id": "bell_pepper_red", "cat": "veg", "basisG": 100, "kcal": 31, "protein": 1.0, "carbs": 6.0, "fat": 0.3, "names": { "ar": "فلفل حلو أحمر", "en": "Red Bell Pepper" } },
+    { "id": "eggplant_cooked", "cat": "veg", "basisG": 100, "kcal": 35, "protein": 0.8, "carbs": 8.7, "fat": 0.2, "names": { "ar": "باذنجان مطبوخ", "en": "Cooked Eggplant" } },
+
+    { "id": "apple_raw", "cat": "fruit", "basisG": 100, "kcal": 52, "protein": 0.3, "carbs": 13.8, "fat": 0.2, "names": { "ar": "تفاح طازج", "en": "Raw Apple" } },
+    { "id": "banana_raw", "cat": "fruit", "basisG": 100, "kcal": 89, "protein": 1.1, "carbs": 22.8, "fat": 0.3, "names": { "ar": "موز طازج", "en": "Raw Banana" } },
+    { "id": "orange_raw", "cat": "fruit", "basisG": 100, "kcal": 47, "protein": 0.9, "carbs": 11.8, "fat": 0.1, "names": { "ar": "برتقال طازج", "en": "Raw Orange" } },
+    { "id": "strawberry_raw", "cat": "fruit", "basisG": 100, "kcal": 32, "protein": 0.7, "carbs": 7.7, "fat": 0.3, "names": { "ar": "فراولة طازجة", "en": "Raw Strawberry" } },
+    { "id": "dates_deglet", "cat": "fruit", "basisG": 100, "kcal": 277, "protein": 1.8, "carbs": 75.0, "fat": 0.2, "names": { "ar": "تمر", "en": "Dates" } },
+    { "id": "avocado_raw", "cat": "fruit", "basisG": 100, "kcal": 160, "protein": 2.0, "carbs": 8.5, "fat": 14.7, "names": { "ar": "أفوكادو طازج", "en": "Raw Avocado" } },
+    { "id": "watermelon_raw", "cat": "fruit", "basisG": 100, "kcal": 30, "protein": 0.6, "carbs": 7.6, "fat": 0.2, "names": { "ar": "بطيخ أحمر", "en": "Watermelon" } },
+
+    { "id": "lentils_cooked", "cat": "legumes", "basisG": 100, "kcal": 116, "protein": 9.0, "carbs": 20.1, "fat": 0.4, "names": { "ar": "عدس مطبوخ", "en": "Cooked Lentils" } },
+    { "id": "chickpeas_cooked", "cat": "legumes", "basisG": 100, "kcal": 164, "protein": 8.9, "carbs": 27.4, "fat": 2.6, "names": { "ar": "حمص حب مطبوخ", "en": "Cooked Chickpeas" } },
+    { "id": "black_beans_cooked", "cat": "legumes", "basisG": 100, "kcal": 132, "protein": 8.9, "carbs": 23.7, "fat": 0.5, "names": { "ar": "فاصوليا سوداء مطبوخة", "en": "Cooked Black Beans" } },
+
+    { "id": "almonds_raw", "cat": "nuts", "basisG": 100, "kcal": 579, "protein": 21.2, "carbs": 21.6, "fat": 49.9, "names": { "ar": "لوز نيء", "en": "Raw Almonds" } },
+    { "id": "walnuts_raw", "cat": "nuts", "basisG": 100, "kcal": 654, "protein": 15.2, "carbs": 13.7, "fat": 65.2, "names": { "ar": "جوز / عين الجمل", "en": "Walnuts" } },
+    { "id": "peanuts_raw", "cat": "nuts", "basisG": 100, "kcal": 567, "protein": 25.8, "carbs": 16.1, "fat": 49.2, "names": { "ar": "فول سوداني", "en": "Peanuts" } },
+    { "id": "chia_seeds", "cat": "nuts", "basisG": 100, "kcal": 486, "protein": 16.5, "carbs": 42.1, "fat": 30.7, "names": { "ar": "بذور الشيا", "en": "Chia Seeds" } },
+
+    { "id": "olive_oil", "cat": "oils", "basisG": 100, "kcal": 884, "protein": 0.0, "carbs": 0.0, "fat": 100.0, "names": { "ar": "زيت زيتون", "en": "Olive Oil" } },
+    { "id": "butter_salted", "cat": "oils", "basisG": 100, "kcal": 717, "protein": 0.9, "carbs": 0.1, "fat": 81.1, "names": { "ar": "زبدة", "en": "Butter" } },
+
+    { "id": "hummus_classic", "cat": "arabic", "basisG": 100, "kcal": 166, "protein": 7.9, "carbs": 14.3, "fat": 9.6, "names": { "ar": "حمص بالطحينة", "en": "Hummus" } },
+    { "id": "falafel_fried", "cat": "arabic", "basisG": 100, "kcal": 333, "protein": 13.3, "carbs": 31.8, "fat": 17.8, "names": { "ar": "فلافل مقلية", "en": "Fried Falafel" } },
+    { "id": "shawarma_chicken", "cat": "arabic", "basisG": 100, "kcal": 210, "protein": 18.5, "carbs": 9.0, "fat": 11.0, "names": { "ar": "شاورما دجاج", "en": "Chicken Shawarma" } },
+    { "id": "tabbouleh", "cat": "arabic", "basisG": 100, "kcal": 120, "protein": 2.2, "carbs": 14.0, "fat": 6.5, "names": { "ar": "تبولة", "en": "Tabbouleh" } },
+
+    { "id": "pizza_margherita", "cat": "meals", "basisG": 100, "kcal": 266, "protein": 11.0, "carbs": 33.0, "fat": 9.8, "names": { "ar": "بيتزا مارجريتا", "en": "Margherita Pizza" } },
+    { "id": "beef_burger", "cat": "meals", "basisG": 100, "kcal": 295, "protein": 17.0, "carbs": 24.0, "fat": 14.0, "names": { "ar": "برجر لحم بقري", "en": "Beef Burger" } },
+    { "id": "french_fries", "cat": "meals", "basisG": 100, "kcal": 312, "protein": 3.4, "carbs": 41.4, "fat": 14.7, "names": { "ar": "بطاطس مقلية", "en": "French Fries" } },
+
+    { "id": "coffee_black", "cat": "drinks", "basisG": 100, "kcal": 2, "protein": 0.3, "carbs": 0.0, "fat": 0.0, "names": { "ar": "قهوة سوداء", "en": "Black Coffee" } },
+    { "id": "orange_juice_100", "cat": "drinks", "basisG": 100, "kcal": 45, "protein": 0.7, "carbs": 10.4, "fat": 0.2, "names": { "ar": "عصير برتقال طبيعي", "en": "100% Orange Juice" } },
+
+    { "id": "dark_chocolate_70", "cat": "sweets", "basisG": 100, "kcal": 598, "protein": 7.8, "carbs": 45.9, "fat": 42.6, "names": { "ar": "شوكولاتة داكنة", "en": "Dark Chocolate" } },
+    { "id": "honey_raw", "cat": "sweets", "basisG": 100, "kcal": 304, "protein": 0.3, "carbs": 82.4, "fat": 0.0, "names": { "ar": "عسل طبيعي", "en": "Honey" } }
+  ]
+}
