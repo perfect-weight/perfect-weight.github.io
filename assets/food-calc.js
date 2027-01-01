@@ -29,14 +29,19 @@
   }
 
   function getLang() {
+    const q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase().slice(0, 2);
+    if (SUPPORTED_LANGS.includes(q)) return q;
+
+    const saved = (localStorage.getItem("hub_lang") || "").toLowerCase().slice(0, 2);
+    if (SUPPORTED_LANGS.includes(saved)) return saved;
+
     if (typeof getActiveLocale === "function") {
-      const active = getActiveLocale();
+      const active = String(getActiveLocale() || "").toLowerCase().slice(0, 2);
       if (SUPPORTED_LANGS.includes(active)) return active;
     }
-    const q = new URLSearchParams(location.search).get("lang");
-    const saved = localStorage.getItem("hub_lang");
-    const raw = (q || saved || document.documentElement.lang || "en").toLowerCase().slice(0, 2);
-    return SUPPORTED_LANGS.includes(raw) ? raw : "en";
+
+    const htmlLang = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
+    return SUPPORTED_LANGS.includes(htmlLang) ? htmlLang : "en";
   }
 
   function tr(lang, key) {
@@ -130,7 +135,7 @@
 
     let data = { foods: [], categories: {} };
     try {
-      const res = await fetch("./assets/foods-1000.json", { cache: "force-cache" });
+      const res = await fetch("./assets/foods-1000.json", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       data = await res.json();
     } catch {
