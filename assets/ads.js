@@ -1,5 +1,5 @@
 window.HILLTOP_ADS_CONFIG = {
-  enabled: true,
+  enabled: false,
   enablePopunder: false, // Set to true only after verifying ad quality and user experience
   slots: {
     headerBanner: `<script>
