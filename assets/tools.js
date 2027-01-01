@@ -39,7 +39,7 @@ function getToolTitle(tool, locale) {
 }
 
 function getFoodName(food, locale) {
-  return food.name[locale] || (locale === "ar" ? food.name.ar : food.name.en);
+  return food.name[locale] || food.name.en || food.name.ar;
 }
 
 function buildBmiAnalysisHtml(weightKg, heightCm, locale) {
@@ -100,6 +100,7 @@ function buildBmiAnalysisHtml(weightKg, heightCm, locale) {
 }
 
 function computeTool(slug, inputs, locale = "en") {
+  const lbl = window.I18N_LABELS[locale] || window.I18N_LABELS.en;
   const w = +inputs.weight || 70;
   const h = +inputs.height || 170;
   const age = +inputs.age || 30;
@@ -120,33 +121,33 @@ function computeTool(slug, inputs, locale = "en") {
     case "ideal-weight": {
       const base = sex === "male" ? 50 : 45.5;
       const ideal = base + 2.3 * Math.max(0, (h / 2.54) - 60);
-      return locale === "ar" ? `الوزن المثالي: ${ideal.toFixed(1)} كجم` : `Ideal Weight: ${ideal.toFixed(1)} kg`;
+      return `${lbl.idealWeightLabel}: ${ideal.toFixed(1)} kg`;
     }
     case "bmr":
-      return locale === "ar" ? `معدل الأيض الأساسي (BMR): ${Math.round(bmr)} سعرة/يوم` : `BMR: ${Math.round(bmr)} kcal/day`;
+      return `${lbl.bmrLabel}: ${Math.round(bmr)} ${lbl.kcal}/${lbl.perDay}`;
     case "tdee":
-      return locale === "ar" ? `إجمالي السعرات اليومية (TDEE): ${Math.round(tdee)} سعرة/يوم` : `TDEE: ${Math.round(tdee)} kcal/day`;
+      return `${lbl.tdeeLabel}: ${Math.round(tdee)} ${lbl.kcal}/${lbl.perDay}`;
     case "water": {
       const mins = +inputs.exerciseMin || 30;
       const liters = (w * 0.033) + (mins / 30) * 0.35;
-      return locale === "ar" ? `احتياج الماء: ${liters.toFixed(2)} لتر/يوم` : `Water: ${liters.toFixed(2)} L/day`;
+      return `${lbl.waterLabel}: ${liters.toFixed(2)} ${lbl.liter}/${lbl.perDay}`;
     }
     case "food-calories": {
       const grams = +inputs.grams || 150;
       const item = window.FOOD_DB[+inputs.foodIdx || 0] || window.FOOD_DB[0];
       const factor = grams / 100;
       const name = getFoodName(item, locale);
-      return `${name} (${grams}g): ${Math.round(item.kcal * factor)} kcal | P ${(item.p * factor).toFixed(1)}g | C ${(item.c * factor).toFixed(1)}g | F ${(item.f * factor).toFixed(1)}g`;
+      return `${name} (${grams}g): ${Math.round(item.kcal * factor)} ${lbl.kcal} | P ${(item.p * factor).toFixed(1)}g | C ${(item.c * factor).toFixed(1)}g | F ${(item.f * factor).toFixed(1)}g`;
     }
     case "calorie-deficit":
-      return locale === "ar" ? `عجز (-500): ${Math.round(tdee - 500)} سعرة/يوم` : `Deficit (-500): ${Math.round(tdee - 500)} kcal/day`;
+      return `${lbl.deficitLabel}: ${Math.round(tdee - 500)} ${lbl.kcal}/${lbl.perDay}`;
     case "calorie-surplus":
-      return locale === "ar" ? `فائض (+350): ${Math.round(tdee + 350)} سعرة/يوم` : `Surplus (+350): ${Math.round(tdee + 350)} kcal/day`;
+      return `${lbl.surplusLabel}: ${Math.round(tdee + 350)} ${lbl.kcal}/${lbl.perDay}`;
     case "macros": {
       const p = Math.round((tdee * 0.30) / 4);
       const c = Math.round((tdee * 0.40) / 4);
       const f = Math.round((tdee * 0.30) / 9);
-      return locale === "ar" ? `بروتين: ${p}غ | كارب: ${c}غ | دهون: ${f}غ` : `Protein: ${p}g | Carbs: ${c}g | Fat: ${f}g`;
+      return `${lbl.protein}: ${p}g | ${lbl.carbs}: ${c}g | ${lbl.fat}: ${f}g`;
     }
     case "waist-hip": {
       const waist = +inputs.waist || 80;
@@ -158,29 +159,29 @@ function computeTool(slug, inputs, locale = "en") {
       return `WHtR: ${(waist / h).toFixed(2)}`;
     }
     case "protein-intake":
-      return locale === "ar" ? `بروتين يومي: ${(w * 1.6).toFixed(0)}–${(w * 2.0).toFixed(0)} غ/يوم` : `Protein: ${(w * 1.6).toFixed(0)}–${(w * 2.0).toFixed(0)} g/day`;
+      return `${lbl.protein}: ${(w * 1.6).toFixed(0)}–${(w * 2.0).toFixed(0)} g/${lbl.perDay}`;
     case "fiber-intake":
-      return locale === "ar" ? `ألياف يومية: ${sex === "male" ? "30–38غ" : "21–25غ"}/يوم` : `Fiber: ${sex === "male" ? "30–38g" : "21–25g"}/day`;
+      return `Fiber: ${sex === "male" ? "30–38g" : "21–25g"}/${lbl.perDay}`;
     case "weight-eta": {
       const target = +inputs.targetWeight || Math.max(45, w - 5);
       const diff = Math.abs(w - target);
       const weeks = Math.ceil(diff / 0.5);
-      return locale === "ar" ? `المدة التقديرية (~0.5 كجم/أسبوع): ${weeks} أسبوع` : `Estimated time (~0.5 kg/week): ${weeks} weeks`;
+      return `${lbl.etaLabel}: ${weeks} ${weeks === 1 ? lbl.week : lbl.weeks}`;
     }
     case "burn-calories": {
       const met = +inputs.met || 6;
       const mins = +inputs.exerciseMin || 30;
       const burned = Math.round((met * 3.5 * w / 200) * mins);
-      return locale === "ar" ? `السعرات المحروقة: ${burned} سعرة` : `Burned: ${burned} kcal`;
+      return `${lbl.burnedLabel}: ${burned} ${lbl.kcal}`;
     }
     case "intermittent-fasting":
-      return locale === "ar" ? "نظام 16:8 — صيام 16 ساعة | نافذة أكل 8 ساعات" : "16:8 Window -> Fast: 16h | Eat: 8h";
+      return lbl.fastingLabel;
     case "meal-split": {
       const meals = +inputs.meals || 4;
       const perMeal = Math.round(tdee / meals);
-      return locale === "ar" ? `لكل وجبة (${meals}): ~${perMeal} سعرة` : `Per meal (${meals}): ~${perMeal} kcal`;
+      return `${lbl.perMealLabel} (${meals}): ~${perMeal} ${lbl.kcal}`;
     }
     default:
-      return `TDEE: ${Math.round(tdee)} kcal/day | BMR: ${Math.round(bmr)} kcal/day`;
+      return `${lbl.tdeeLabel}: ${Math.round(tdee)} ${lbl.kcal}/${lbl.perDay} | ${lbl.bmrLabel}: ${Math.round(bmr)} ${lbl.kcal}/${lbl.perDay}`;
   }
 }
